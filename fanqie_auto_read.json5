@@ -4,10 +4,11 @@
 // 关键: 关闭按钮的可访问节点是整块 [desc="领取成功，关闭，按钮"] (bounds 约 [776,120][1032,216], clickable=false),
 //      X 图标在节点内部距左边 186px、距上边 72px 处; 点节点中心会落在「领取成功」文字上无效。
 //      因此必须显式 clickCenter + position 像素偏移, 不要用默认 click(可能走 clickNode 忽略位置)。
+//      forcedTime: 广告页是 TextureView 静止画面, 不会持续上报界面变化, 必须主动查询屏幕才能点到 X。
 {
   id: 908002,
   name: '番茄小说-免广告自动阅读',
-  version: 2,
+  version: 3,
   author: 'youhunmo',
   updateUrl: 'https://fastly.jsdelivr.net/gh/youhunmo/gkd-wechat-hongbao@main/fanqie_auto_read.json5',
   checkUpdateUrl: 'https://fastly.jsdelivr.net/gh/youhunmo/gkd-wechat-hongbao@main/fanqie_auto_read.json5',
@@ -48,6 +49,7 @@
               activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
               matches: '[desc="领取成功，关闭，按钮"]',
               action: 'clickCenter',
+              forcedTime: 60000,
               position: {
                 left: 186,
                 top: 72,
