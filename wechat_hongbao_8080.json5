@@ -1,0 +1,46 @@
+{
+  id: 908001,
+  name: '微信红包(适配8.0.80)',
+  version: 12,
+  author: 'local',
+  globalGroups: [],
+  categories: [],
+  apps: [
+    {
+      id: 'com.tencent.mm',
+      name: '微信',
+      groups: [
+        {
+          key: 1,
+          name: '功能类-自动领取微信红包(8.0.80)',
+          desc: '只领未领取的；已领取气泡内多一行「已领取」文本，不匹配',
+          rules: [
+            {
+              key: 1,
+              name: '点击未领取的红包',
+              activityIds: ['.ui.LauncherUI', '.ui.chatting.variants.ChattingMainUI'],
+              matches: '@FrameLayout[clickable=true] > LinearLayout > LinearLayout > LinearLayout[childCount=1] > [text="恭喜发财，大吉大利"]',
+            },
+            {
+              key: 2,
+              name: '点击开',
+              action: 'clickCenter',
+              activityIds: '.plugin.luckymoney.ui.LuckyMoneyNewReceiveUI',
+              matches: '@[desc="开"]',
+            },
+            {
+              preKeys: [2],
+              key: 3,
+              name: '自动领取后返回聊天',
+              action: 'clickCenter',
+              actionDelay: 1200,
+              actionMaximum: 1,
+              activityIds: ['.plugin.luckymoney.ui.LuckyMoneyNewDetailUI'],
+              matches: '@[desc="返回"]',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
