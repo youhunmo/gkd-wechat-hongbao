@@ -1,0 +1,63 @@
+// 番茄免费小说 - 看激励视频换「无广告自动阅读」
+// 链路: 阅读页关闭自动阅读时长用完 -> 弹窗「看视频享无广告自动阅读」-> 点「看视频」
+//       -> 穿山甲激励视频播完 -> 右上「领取成功 X」-> 点 X -> 回阅读页并自动开始无广告阅读
+// 关键: 关闭按钮的可访问节点是整块 [desc="领取成功，关闭，按钮"], X 图标在节点右侧约 74% 宽、76% 高处,
+//      点节点中心会落在文案上无效, 必须用 position 偏移到 X。
+{
+  id: 908002,
+  name: '番茄小说-免广告自动阅读',
+  version: 1,
+  author: 'youhunmo',
+  updateUrl: 'https://fastly.jsdelivr.net/gh/youhunmo/gkd-wechat-hongbao@main/fanqie_auto_read.json5',
+  checkUpdateUrl: 'https://fastly.jsdelivr.net/gh/youhunmo/gkd-wechat-hongbao@main/fanqie_auto_read.json5',
+  supportUri: '',
+
+  apps: [
+    {
+      id: 'com.dragon.read',
+      name: '番茄免费小说',
+      groups: [
+        {
+          key: 1,
+          name: '看视频换自动阅读时长',
+          enable: true,
+          rules: [
+            {
+              // 仅作标记: 弹窗出现后短时内才允许下一条点「看视频」, 避免误点别处的「看视频」
+              key: 1,
+              name: '识别弹窗',
+              activityIds: 'com.dragon.read.reader.ui.ReaderActivity',
+              matches: '[text="看视频享无广告自动阅读"]',
+              action: 'none',
+            },
+            {
+              key: 2,
+              name: '弹窗-点看视频',
+              activityIds: 'com.dragon.read.reader.ui.ReaderActivity',
+              matches: '[text="看视频"]',
+              preKeys: [1],
+              action: 'click',
+              actionDelay: 400,
+              actionMaximum: 2,
+              resetMatch: 'activity',
+            },
+            {
+              key: 3,
+              name: '激励视频播完-点右上关闭X',
+              activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
+              matches: '[desc="领取成功，关闭，按钮"]',
+              action: 'click',
+              position: {
+                left: 'width*0.74',
+                top: 'height*0.76',
+              },
+              actionDelay: 800,
+              actionMaximum: 3,
+              resetMatch: 'activity',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
