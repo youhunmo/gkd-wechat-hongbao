@@ -1,7 +1,7 @@
 {
   id: 908001,
   name: '微信红包(适配8.0.80)',
-  version: 12,
+  version: 13,
   author: 'local',
   globalGroups: [],
   categories: [],
